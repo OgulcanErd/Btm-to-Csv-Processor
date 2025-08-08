@@ -1,0 +1,99 @@
+<div class="container">
+  <div class="card">
+    <div class="card-header">
+      <h2>XML to CSV Converter</h2>
+      <p>XML dosyanızı yükleyin ve CSV formatında indirin</p>
+    </div>
+    
+    <div class="card-body">
+      <!-- Dosya yükleme alanı -->
+      <div class="upload-section">
+        <div class="file-input-wrapper">
+          <input 
+            type="file" 
+            #fileInput 
+            (change)="onFileSelected($event)"
+            accept=".xml"
+            class="file-input"
+            id="xmlFile">
+          <label for="xmlFile" class="file-label">
+            <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7,10 12,15 17,10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            <span>{{ selectedFile ? selectedFile.name : 'XML Dosyası Seçin' }}</span>
+          </label>
+        </div>
+        
+        <div class="file-info" *ngIf="selectedFile">
+          <p><strong>Dosya Adı:</strong> {{ selectedFile.name || 'Bilinmiyor' }}</p>
+          <p><strong>Boyut:</strong> {{ formatFileSize(selectedFile.size) }}</p>
+          <p><strong>Tip:</strong> {{ selectedFile.type || 'application/xml' }}</p>
+        </div>
+      </div>
+
+      <!-- Process butonu -->
+      <div class="action-section">
+        <button 
+          class="process-btn"
+          [disabled]="!selectedFile || isProcessing"
+          (click)="processXml()">
+          <span *ngIf="!isProcessing">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <polyline points="16,16 12,12 8,16"></polyline>
+              <line x1="12" y1="12" x2="12" y2="21"></line>
+              <path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"></path>
+            </svg>
+            XML'i İşle ve CSV İndir
+          </span>
+          <span *ngIf="isProcessing">
+            <div class="spinner"></div>
+            İşleniyor...
+          </span>
+        </button>
+
+        <button 
+          class="reset-btn"
+          *ngIf="selectedFile && !isProcessing"
+          (click)="resetForm()">
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <polyline points="3,6 5,6 21,6"></polyline>
+            <path d="m19,6v14c0,1-1,2-2,2H7c-1,0-2-1-2-2V6m3,0V4c0-1,1-2,2-2h4c1,0,2,1,2,2v2"></path>
+          </svg>
+          Temizle
+        </button>
+      </div>
+
+      <!-- Status mesaj alanı -->
+      <div class="status-section">
+        <div *ngIf="successMessage" class="alert alert-success">
+          <svg class="alert-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <polyline points="20,6 9,17 4,12"></polyline>
+          </svg>
+          {{ successMessage }}
+        </div>
+        
+        <div *ngIf="errorMessage" class="alert alert-error">
+          <svg class="alert-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="15" y1="9" x2="9" y2="15"></line>
+            <line x1="9" y1="9" x2="15" y2="15"></line>
+          </svg>
+          {{ errorMessage }}
+        </div>
+      </div>
+
+      <!-- Kullanım talimatları -->
+      <div class="instructions-section">
+        <h3>Kullanım Talimatları:</h3>
+        <ul class="instructions-list">
+          <li>Yukarıdaki alana tıklayarak XML dosyanızı seçin</li>
+          <li>Dosya seçildikten sonra "XML'i İşle ve CSV İndir" butonuna tıklayın</li>
+          <li>İşlem tamamlandığında CSV dosyası otomatik olarak indirilecektir</li>
+          <li>Hata durumunda ekranda uyarı mesajı görüntülenecektir</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>

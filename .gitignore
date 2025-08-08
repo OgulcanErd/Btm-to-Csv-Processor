@@ -1,0 +1,14 @@
+# Backend (.NET Core)
+backend/bin/
+backend/obj/
+backend/*.user
+backend/*.vs/
+
+# Frontend (Angular)
+frontend/node_modules/
+frontend/dist/
+frontend/.angular/
+
+# Genel
+.vscode/
+.DS_Store

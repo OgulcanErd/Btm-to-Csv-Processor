@@ -1,0 +1,53 @@
+# ===== ANGULAR (.ClientApp) =====
+/ClientApp/node_modules/
+ClientApp/dist/
+ClientApp/tmp/
+ClientApp/out-tsc/
+ClientApp/bazel-out/
+ClientApp/.angular/cache
+ClientApp/.sass-cache/
+ClientApp/coverage
+ClientApp/connect.lock
+ClientApp/libpeerconnection.log
+ClientApp/testem.log
+ClientApp/typings
+ClientApp/npm-debug.log
+ClientApp/yarn-error.log
+
+# Angular IDEs
+ClientApp/.idea/
+ClientApp/.vscode/*
+!ClientApp/.vscode/settings.json
+!ClientApp/.vscode/tasks.json
+!ClientApp/.vscode/launch.json
+!ClientApp/.vscode/extensions.json
+ClientApp/.history/
+
+# ===== .NET CORE (Backend) =====
+**/bin/
+**/obj/
+**/*.user
+**/*.suo
+
+# ===== VISUAL STUDIO =====
+.vscode/
+*.sln.docstates
+*.vspscc
+*.vssscc
+*.dbmdl
+*.pdb
+*.cache
+*.ncb
+*.opendb
+*.sdf
+*.ipch
+*.suo
+*.user
+*.aps
+*.nupkg
+
+# ===== SYSTEM FILES =====
+.DS_Store
+Thumbs.db
+.env
+*.log
