@@ -38,14 +38,14 @@
         <button 
           class="process-btn"
           [disabled]="!selectedFile || isProcessing"
-          (click)="processXml()">
+          (click)="manualDownload()">
           <span *ngIf="!isProcessing">
             <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
               <polyline points="16,16 12,12 8,16"></polyline>
               <line x1="12" y1="12" x2="12" y2="21"></line>
               <path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"></path>
             </svg>
-            XML'i İşle ve CSV İndir
+            İşlenmiş CSV İndir
           </span>
           <span *ngIf="isProcessing">
             <div class="spinner"></div>
@@ -84,6 +84,62 @@
         </div>
       </div>
 
+      <!-- Veri Önizleme Tablosu -->
+      <div class="table-section" *ngIf="processedData && processedData.length > 0">
+        <h3>Veri Önizlemesi</h3>
+        
+        <!-- Parameters ve Header Bilgileri -->
+        <div class="info-panels">
+          <div class="info-panel">
+            <h4>Parameters</h4>
+            <div class="info-grid">
+              <div class="info-item" *ngFor="let param of parametersData">
+                <label>{{ param.key }}:</label>
+                <input type="text" [value]="param.value" readonly>
+              </div>
+            </div>
+          </div>
+          
+          <div class="info-panel">
+            <h4>Header</h4>
+            <div class="info-grid">
+              <div class="info-item" *ngFor="let header of headerData">
+                <label>{{ header.key }}:</label>
+                <input type="text" [value]="header.value" readonly>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Ana Veri Tablosu -->
+        <div class="table-container">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Destination Iban No</th>
+                <th>Destination Account No</th>
+                <th>Total Count</th>
+                <th>Order Details</th>
+                <th>Transfer Amount</th>
+                <th>Total Amount</th>
+                <th>RegisterId</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let row of processedData; let i = index">
+                <td>{{ row.DestinationIban || 'null' }}</td>
+                <td>{{ row.FinalAccountNo || 'null' }}</td>
+                <td>{{ row.TotalCount || 'null' }}</td>
+                <td>{{ row.OrderDetails || 'null' }}</td>
+                <td>{{ row.TransferAmount || 'null' }}</td>
+                <td>{{ row.TotalAmount || 'null' }}</td>
+                <td>{{ row.RegisterId || 'null' }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
       <!-- Kullanım talimatları -->
       <div class="instructions-section">
         <h3>Kullanım Talimatları:</h3>
@@ -92,6 +148,7 @@
           <li>Dosya seçildikten sonra "XML'i İşle ve CSV İndir" butonuna tıklayın</li>
           <li>İşlem tamamlandığında CSV dosyası otomatik olarak indirilecektir</li>
           <li>Hata durumunda ekranda uyarı mesajı görüntülenecektir</li>
+          <li>İşlenen veriler tabloda önizleme olarak görüntülenecektir</li>
         </ul>
       </div>
     </div>

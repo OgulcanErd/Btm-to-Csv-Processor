@@ -1,5 +1,5 @@
 .container {
-  max-width: 900px;
+  max-width: 1200px;
   margin: 2rem auto;
   padding: 1rem;
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
@@ -266,6 +266,144 @@
   line-height: 1.5;
 }
 
+/* Table Section - YENİ EKLENEN KISIM */
+.table-section {
+  margin: 2rem 0;
+  padding: 1.5rem;
+  background: #f8fafc;
+  border-radius: 8px;
+  border-left: 4px solid #8b5cf6;
+}
+
+.table-section h3 {
+  margin: 0 0 1.5rem 0;
+  color: #1f2937;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+/* Info Panels */
+.info-panels {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.info-panel {
+  background: white;
+  padding: 1.5rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  border: 1px solid #e5e7eb;
+}
+
+.info-panel h4 {
+  margin: 0 0 1rem 0;
+  color: #374151;
+  font-size: 1.1rem;
+  font-weight: 600;
+  text-align: center;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid #e5e7eb;
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
+}
+
+.info-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.info-item label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #6b7280;
+  margin-bottom: 0.25rem;
+}
+
+.info-item input {
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #d1d5db;
+  border-radius: 4px;
+  background: #f9fafb;
+  color: #374151;
+  font-size: 0.875rem;
+  font-family: 'Courier New', monospace;
+}
+
+.info-item input:focus {
+  outline: none;
+  border-color: #667eea;
+  box-shadow: 0 0 0 2px rgba(102, 126, 234, 0.1);
+}
+
+/* Table Container */
+.table-container {
+  background: white;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  border: 1px solid #e5e7eb;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+
+.data-table thead {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+}
+
+.data-table th {
+  padding: 1rem 0.75rem;
+  text-align: left;
+  font-weight: 600;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.025em;
+  border-right: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.data-table th:last-child {
+  border-right: none;
+}
+
+.data-table tbody tr {
+  border-bottom: 1px solid #e5e7eb;
+  transition: background-color 0.2s ease;
+}
+
+.data-table tbody tr:hover {
+  background: #f9fafb;
+}
+
+.data-table tbody tr:last-child {
+  border-bottom: none;
+}
+
+.data-table td {
+  padding: 0.75rem;
+  color: #374151;
+  font-family: 'Courier New', monospace;
+  font-size: 0.8rem;
+  border-right: 1px solid #e5e7eb;
+  word-break: break-word;
+  max-width: 120px;
+}
+
+.data-table td:last-child {
+  border-right: none;
+}
+
 /* Responsive Design */
 @media (max-width: 768px) {
   .container {
@@ -301,6 +439,39 @@
   .instructions-section {
     padding: 1rem;
   }
+
+  /* Tablo responsive */
+  .info-panels {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  
+  .info-panel {
+    padding: 1rem;
+  }
+  
+  .table-section {
+    padding: 1rem;
+    margin: 1rem 0;
+  }
+  
+  .table-container {
+    overflow-x: auto;
+  }
+  
+  .data-table {
+    min-width: 800px;
+  }
+  
+  .data-table th,
+  .data-table td {
+    padding: 0.5rem 0.4rem;
+    font-size: 0.75rem;
+  }
+  
+  .data-table th {
+    font-size: 0.7rem;
+  }
 }
 
 @media (max-width: 480px) {
@@ -324,6 +495,22 @@
 
   .file-label span {
     font-size: 1rem;
+  }
+
+  /* Tablo mobile responsive */
+  .info-item input {
+    font-size: 0.8rem;
+    padding: 0.4rem 0.5rem;
+  }
+  
+  .data-table th,
+  .data-table td {
+    padding: 0.4rem 0.3rem;
+    font-size: 0.7rem;
+  }
+  
+  .table-section h3 {
+    font-size: 1.1rem;
   }
 }
 
@@ -379,5 +566,53 @@
 
   .instructions-list {
     color: #d1d5db;
+  }
+
+  /* Tablo dark mode */
+  .table-section {
+    background: #374151;
+    border-left-color: #8b5cf6;
+  }
+  
+  .info-panel {
+    background: #1f2937;
+    border-color: #4b5563;
+  }
+  
+  .info-panel h4 {
+    color: #f9fafb;
+    border-bottom-color: #4b5563;
+  }
+  
+  .info-item label {
+    color: #d1d5db;
+  }
+  
+  .info-item input {
+    background: #374151;
+    border-color: #4b5563;
+    color: #f9fafb;
+  }
+  
+  .table-container {
+    background: #1f2937;
+    border-color: #4b5563;
+  }
+  
+  .data-table tbody tr {
+    border-bottom-color: #4b5563;
+  }
+  
+  .data-table tbody tr:hover {
+    background: #374151;
+  }
+  
+  .data-table td {
+    color: #f9fafb;
+    border-right-color: #4b5563;
+  }
+  
+  .table-section h3 {
+    color: #f9fafb;
   }
 }
